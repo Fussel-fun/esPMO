@@ -1,0 +1,2 @@
+source /home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/gdbinit/symbols
+source /home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/gdbinit/connect
