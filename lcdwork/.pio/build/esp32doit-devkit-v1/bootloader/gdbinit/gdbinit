@@ -1,2 +1,2 @@
-source /home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/gdbinit/symbols
-source /home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/gdbinit/connect
+source /Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/gdbinit/symbols
+source /Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/gdbinit/connect

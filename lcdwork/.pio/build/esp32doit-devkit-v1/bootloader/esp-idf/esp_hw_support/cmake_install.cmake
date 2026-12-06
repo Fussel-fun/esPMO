@@ -1,4 +1,4 @@
-# Install script for directory: /home/viv/.platformio/packages/framework-espidf/components/esp_hw_support
+# Install script for directory: /Users/justinoffice/.platformio/packages/framework-espidf/components/esp_hw_support
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,21 +34,21 @@ endif()
 
 # Set path to fallback-tool for dependency-resolution.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "/home/viv/.platformio/packages/toolchain-xtensa-esp-elf/bin/xtensa-esp32-elf-objdump")
+  set(CMAKE_OBJDUMP "/Users/justinoffice/.platformio/packages/toolchain-xtensa-esp-elf/bin/xtensa-esp32-elf-objdump")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/esp-idf/esp_hw_support/port/esp32/cmake_install.cmake")
+  include("/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/esp-idf/esp_hw_support/port/esp32/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/esp-idf/esp_hw_support/lowpower/cmake_install.cmake")
+  include("/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/esp-idf/esp_hw_support/lowpower/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/esp-idf/esp_hw_support/modem/cmake_install.cmake")
+  include("/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/esp-idf/esp_hw_support/modem/cmake_install.cmake")
 endif()
 

@@ -2,6 +2,8 @@
 #define NOKIA5110_H
 
 #include <stdint.h>
+#include "driver/spi_master.h"
+#include "driver/gpio.h"
 
 // Pin-Belegung (ESP32 DOIT DevKit V1 -> Nokia 5110)
 #define PIN_MOSI 23   // DIN
@@ -13,6 +15,8 @@
 #define LCD_W 84
 #define LCD_H 48
 #define BUF_SIZE (LCD_W * LCD_H / 8)
+#define BUTTON1 GPIO_NUM_13
+#define BUTTON2 GPIO_NUM_14
 
 // Öffentliche Funktionen der Library
 
@@ -24,13 +28,6 @@ void lcd_clear(void);
 void lcd_update(void);
 //Clean SCREEN
 void clean (void);
-// Draws singel pixel
-void lcd_draw_pixel(int x, int y, int color);
-// Print Whole PixelArt
-void lcd_printf_art(int start_x, int start_y, const char *fmt, ...);
-
-// Print Ascii Letter To LCD 
-void lcd_printf(int x, int y, const char *fmt, ...);
 
 //IO
 void initButton();
@@ -53,10 +50,6 @@ int32_t load_int_nvs(const char* key, int32_t default_value);
 // Write Int
 void save_int_nvs(const char* key, int32_t value);
 
-// GAMES 
-void playsnowdoge(void);
-void feedrudi(void);
-void spaceattack(void);
 
 //OS
 void MainMenu(void);

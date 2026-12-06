@@ -5,9 +5,10 @@ import PIL.Image
 
 ASCII_CHARS = ["#", "."]
 
+
 # Resize Image 
 
-def resize_image(image, new_width=84):
+def resize_image(image, new_width = 84):
     # Get Image Size 
     width, height = image.size
     # Calc Ratio of Height To Width
@@ -33,7 +34,7 @@ def ascii_pixel(image):
     chars =  "".join([ASCII_CHARS[pixel//128]for pixel in pixels])
     return chars
 
-def main(new_width=84):
+def main(new_width = 84):
     
     #Try Open Image 
     path = input("Enter a valid pathname to image: \n")
