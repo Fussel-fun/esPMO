@@ -68,14 +68,26 @@ TODO:
 Program Rudi Menu on Button 2:
 
 -Hunger
-
--Play
-
--Food Given
-
+Wenn Hunger Voll Darf Nicht Gespielt Werden 
+Wenn Gespielt Wird Dann Hunger Und Fun Steigt um 3
+wenn Food Given Hunger Geht down 6
 -Fun
+Wenn Hunger unter 10 und Fun Voll dann Freundschaft Steigt 
+-Freundschaft 
+Wenn Freundschaft für 3 min Steigt Dann Freunschafts Level steigt um 1 
+
+
+Program Random Boot Messages:
+Personalized Für Jede Person (Fee, Dome, Opa, Mum Dad)
+Funny
+
 
 Solder PCB After Everything Arrived:
+ESPs Da 
+Button Da
+resistor
+PCB
+LCD
 
 Record Making Video: 
 
