@@ -15,7 +15,7 @@
 void feedrudi(void)
 {
         // Rudi     
-    int moveDown = 13;
+    int moveDown = 17;
     int pos = 0;
     int givenFood = -1;
     int rudipase = 240;
@@ -27,7 +27,9 @@ void feedrudi(void)
     int nutrandSpawnmin = 1;
     int Spawn = 0;
     int pressed = 0;
-
+    int hunger = 100;
+    int fun = 0;
+    int friendslvl = 0;
     init_nvs();
     givenFood = load_int_nvs("FeedRudi", givenFood);
     while(true)
@@ -65,8 +67,9 @@ void feedrudi(void)
         {
         vTaskDelay(pdMS_TO_TICKS(20));
         lcd_clear();
-        lcd_printf(0, pos, "Food Given:\n\n%i", givenFood);
-        lcd_printf(0, pos + moveDown*2, "\nBTN 1 to Play");
+        lcd_printf(0, pos, "Hunger:Friend:\n%i/100 %i", hunger, friendslvl);
+        lcd_printf(0, pos + moveDown, "Fun:\n%i/100", fun);
+        lcd_printf(0, pos + moveDown *1.5, "\nBTN 1 to Play");
         lcd_update();
         }
         lcd_update();
@@ -99,12 +102,12 @@ void flappy_rudi(void)
 {
     int posX = 20;
     int posY = 24;
-    int playerH = 10;
-    int playerW = 10;
+    int playerH = 15;
+    int playerW = 15;
     int live = 1;
     int maxhouse = 4; 
-    int Sprite_H = 30;
-    int Sprite_W = 14;
+    int Sprite_H = 32;
+    int Sprite_W = 16;
     int house_max_hight = 10;
     int house_min_hight = 25;
     int housePosX[4] = {90, 120, 140, 160};
@@ -160,9 +163,9 @@ void flappy_rudi(void)
         for (int i = 0; i <= maxhouse -1; i++)
         {
         if(posX < housePosX[i] + Sprite_H &&
-                posX + playerH / 2> housePosX[i] &&
+                posX + playerH> housePosX[i] &&
                 posY < housePosY[i] + Sprite_W &&
-                posY + playerW / 2 > housePosY[i])
+                posY + playerW > housePosY[i])
         {
             live = 0;
             lcd_clear();
