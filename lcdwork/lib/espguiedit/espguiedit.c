@@ -12,6 +12,7 @@
 #include "espguiedit.h"
 #include "espio.h"
 #include "espmo.h"
+#include "rudi.h"
 
 
 // OS
@@ -20,8 +21,6 @@
     int pos = 0;
     int textstart =16;
     int courserpos = 0;
-    // Rudi     
-    int givenFood = -1;
 
 
 void playsnowdoge(void);
@@ -99,7 +98,7 @@ void MainMenu()
         returnTomenu();
         reset_idle_timer();
     }
-
+    lcd_printf_art(0, 0, "%s", frame);
     animsleep();
     }
 
@@ -181,7 +180,7 @@ enemposX[i] = Spawn;
 while (true)
 {
 lcd_clear();
-
+        lcd_printf_art(0, 0, "%s", frame);
         if(score >= nextSpeedUp)
         {
             pase -= SpeedUp;
@@ -328,83 +327,19 @@ if(returnTomenu() == 1)
 }
 }
 
-void feedrudi(void)
-{
-    int rudipase = 240;
-    int nutposY = 48;
-    int nutposX = 0;
-    int nutsizeH = 9;
-    int throwspeed = 2;
-    int nutrandSpawnmax = 48;
-    int nutrandSpawnmin = 1;
-    int Spawn = 0;
-    int pressed = 0;
-
-    init_nvs();
-    givenFood = load_int_nvs("FeedRudi", givenFood);
-    while(true)
-    {
-        lcd_clear();
-
-        Spawn = rand() % (nutrandSpawnmax - nutrandSpawnmin + 1) + nutrandSpawnmin;
-        lcd_printf_art(nutposX, nutposY, "%s", nut);
-        lcd_printf_art(nutposX, nutposY, "%s", nut);
-        
-        if(nutposY + nutsizeH >= LCD_H - 27)
-            {
-            clean();
-            givenFood++;
-            nutposX = Spawn;
-            nutposY = 0;
-            save_int_nvs("FeedRudi", givenFood);
-            clean();
-            pressed = 0;
-            }
-
-        if(ReadButton1(BUTTON1) == 1)
-        {
-            clean();
-            nutposX = Spawn;
-            nutposY = 0;
-            pressed = 1;
-        }
-
-        if(ReadButton1(BUTTON2) == 1)
-        {
-        vTaskDelay(pdMS_TO_TICKS(20)); // 20 ms Entprellzeit (Debounce)
-        clean();
-        lcd_printf(0, pos + moveDown, "Food Given:\n%i", givenFood);
-        // vertrauens stuffen coming soon
-        lcd_update();
-        sleep(3);
-        }
-               // Get Random Spawn 
-        if(pressed == 1)
-        {
-        nutposY += throwspeed;
-        }
 
 
-        lcd_printf_art(0, 15, "%s", rudi);  
-        lcd_printf_art(nutposX, nutposY, "%s", nut);
-    
-        lcd_update();
-        vTaskDelay(pdMS_TO_TICKS(rudipase));
-        if(returnTomenu() == 1)
-            {
-            clean();
-            return;
-            }
-        }
-}
+
+
+
 
 
 void spaceattack(void)
 {
     int Px = 15;         // Vertikale Position (Oben/Unten: 0..48)
     int Py = 4;          // Horizontale Position (Links/Rechts: 0..84)
-    int PlayerH = 8;
-    int PlayerW = 10;
+    int PlayerH = 16;
+    int PlayerW = 16;
 
     int score = 0;
    int hscorespace = 0;
@@ -412,8 +347,8 @@ void spaceattack(void)
 
     int enemY[3] = {0};   // Horizontal Pos 3 Gegner 
     int enemX[3] = {0};  // Vertikale Positionen der 3 Gegner
-    int EnemH = 8;
-    int EnemW = 10;
+    int EnemH = 16;
+    int EnemW = 16;
     int SpawnMax = 3;
     int enemSpeed = 2;
     int Respawnpase = 120;
@@ -451,7 +386,7 @@ void spaceattack(void)
     while (true)
     {
         clean();
-
+        lcd_printf_art(0, 0, "%s", frame);
         int B1state = ReadButton1(BUTTON1);
         int B2state = ReadButton1(BUTTON2);
 
@@ -513,11 +448,11 @@ void spaceattack(void)
         if (bullY  <= LCD_W + bullW) {
             lcd_printf_art(bullY, bullX, "%s", bullet);
         }
-        lcd_printf_art(Py, Px, "%s", heart);
+        lcd_printf_art(Py, Px, "%s", Spaceship);
 
         for (int i = 0; i < SpawnMax; i++)
         {
-            lcd_printf_art(enemY[i], enemX[i], "%s", flake);
+            lcd_printf_art(enemY[i], enemX[i], "%s", Alien);
         }
         lcd_printf(4,4, "Hits: %i", score);
         
@@ -571,7 +506,7 @@ void spaceattack(void)
                 }
             }
         }
-
+        
         lcd_update();
         vTaskDelay(pdMS_TO_TICKS(pase));
         if(returnTomenu() == 1)

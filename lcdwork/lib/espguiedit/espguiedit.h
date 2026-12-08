@@ -11,7 +11,6 @@ int returnTomenu(void);
 
 // GAMES 
 void playsnowdoge(void);
-void feedrudi(void);
 void spaceattack(void);
 
 

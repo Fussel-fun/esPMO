@@ -1,0 +1,217 @@
+#include <stdio.h>
+#include "espstorelib.h"
+#include "printing.h"
+#include "lcd5110lib.h"
+#include"espio.h"
+#include <string.h>
+#include <time.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include <unistd.h>
+#include <stdlib.h>
+#include "rudi.h"
+
+
+void feedrudi(void)
+{
+        // Rudi     
+    int moveDown = 13;
+    int pos = 0;
+    int givenFood = -1;
+    int rudipase = 240;
+    int nutposY = 48;
+    int nutposX = 0;
+    int nutsizeH = 9;
+    int throwspeed = 2;
+    int nutrandSpawnmax = 48;
+    int nutrandSpawnmin = 1;
+    int Spawn = 0;
+    int pressed = 0;
+
+    init_nvs();
+    givenFood = load_int_nvs("FeedRudi", givenFood);
+    while(true)
+    {
+        lcd_clear();
+
+        Spawn = rand() % (nutrandSpawnmax - nutrandSpawnmin + 1) + nutrandSpawnmin;
+        lcd_printf_art(nutposX, nutposY, "%s", nut);
+        lcd_printf_art(nutposX, nutposY, "%s", nut);
+        
+        if(nutposY + nutsizeH >= LCD_H - 27)
+            {
+            clean();
+            givenFood++;
+            nutposX = Spawn;
+            nutposY = 0;
+            save_int_nvs("FeedRudi", givenFood);
+            clean();
+            pressed = 0;
+            }
+
+        if(ReadButton1(BUTTON1) == 1)
+        {
+            clean();
+            nutposX = Spawn;
+            nutposY = 0;
+            pressed = 1;
+        }
+
+        if(ReadButton1(BUTTON2) == 1)
+        {
+        vTaskDelay(pdMS_TO_TICKS(20)); // 20 ms Entprellzeit (Debounce)
+        clean();
+        while(ReadButton1(BUTTON1) == 0)
+        {
+        vTaskDelay(pdMS_TO_TICKS(20));
+        lcd_clear();
+        lcd_printf(0, pos, "Food Given:\n\n%i", givenFood);
+        lcd_printf(0, pos + moveDown*2, "\nBTN 1 to Play");
+        lcd_update();
+        }
+        lcd_update();
+       flappy_rudi();            
+        clean();
+        // vertrauens stuffen coming soon
+            return;
+        }
+               // Get Random Spawn 
+        if(pressed == 1)
+        {
+        nutposY += throwspeed;
+        }
+
+
+        lcd_printf_art(0, 15, "%s", rudi);  
+        lcd_printf_art(nutposX, nutposY, "%s", nut);
+        lcd_update();
+        vTaskDelay(pdMS_TO_TICKS(rudipase));
+        if(returnTomenu() == 1)
+            {
+            clean();
+            return;
+            }
+        }
+}
+
+// Falppy Rudi Game Loop 
+void flappy_rudi(void)
+{
+    int posX = 20;
+    int posY = 24;
+    int playerH = 10;
+    int playerW = 10;
+    int live = 1;
+    int maxhouse = 4; 
+    int Sprite_H = 30;
+    int Sprite_W = 14;
+    int house_max_hight = 10;
+    int house_min_hight = 25;
+    int housePosX[4] = {90, 120, 140, 160};
+    int housePosY[4] = {16, 16, 16, 16}; 
+
+    int speedmult = 1;
+    int speedupif = 10;
+    int housecount = 0;
+    int gamepase = 80;
+
+
+
+    lcd_clear();
+    for(int i = 0; i <= maxhouse -1 ; i++)
+    {
+        housePosY[i] = rand() % (house_max_hight - house_min_hight + 1) + house_min_hight;
+    }
+    while (live == 1)
+    {
+    lcd_clear();
+        lcd_printf_art(0, 0, "%s", frame);
+        if(housecount == speedupif)
+        {
+            gamepase -= speedmult;
+        }
+        // Move Tube 
+        for(int i = 0; i <= maxhouse -1; i++)
+        {
+            housePosX[i]--;
+            lcd_printf_art(housePosX[i], housePosY[i], "%s", house);
+            if(housePosX[i] <= 0)
+            {
+                housePosY[i] = rand() % (house_max_hight - house_min_hight + 1) + house_min_hight;
+                housePosX[i] = 90;
+                housecount++;
+            }
+        }
+
+
+        // Move Rudi 
+        posY = flappy_movement(posY);
+        lcd_printf_art(posX, posY, "%s", RudiDown);
+        if(posY + playerH / 2 == LCD_H || posY == 0 - playerH / 2)
+        {
+            live = 0;
+            lcd_clear();
+            lcd_printf(15, 15, "GAME OVER");
+            lcd_update();
+            sleep(3);
+            feedrudi();
+        }
+        // Go Back If Player Hits House 
+        for (int i = 0; i <= maxhouse -1; i++)
+        {
+        if(posX < housePosX[i] + Sprite_H &&
+                posX + playerH / 2> housePosX[i] &&
+                posY < housePosY[i] + Sprite_W &&
+                posY + playerW / 2 > housePosY[i])
+        {
+            live = 0;
+            lcd_clear();
+            lcd_printf(15, 15, "GAME OVER");
+            lcd_update();
+            sleep(3);
+            feedrudi();
+        }
+        }
+
+    lcd_update();
+    vTaskDelay(pdMS_TO_TICKS(gamepase));
+            if(returnTomenu() == 1)
+        {
+        clean();
+        return;
+        }
+
+    }
+}
+/*
+// Hunger Bar Geht Runter Bei Jedem Gestarteten Spiel (Das Nicht Leer Sein Zum Spielen)
+void hunger_bar(void)
+{
+    // If Food Gets Given -15 Hunger 
+    //print bar +1 Section
+    // If Food is MAX Nuts = -0 hunger 
+    // If Play Gets Pressed Hunger +15
+    // hunger Is Max Print Feed To Play 
+
+}
+    */
+
+int flappy_movement (int posY)
+{
+
+    // If Button One Gets Pressesed Move up for 0,5 sec then Fall 
+    if (ReadButton1(BUTTON1) == 1)
+    {
+        vTaskDelay(pdMS_TO_TICKS(5));
+        for(int i = 0; i < 4; i++)
+        {
+         posY--;
+        }
+
+    }
+    // Else Fall (Move Down)
+    posY ++;
+
+    return posY;
+}
+

@@ -12,6 +12,12 @@ extern const char *frame;
 extern const char *qr_esplay;
 extern const char *rudi;
 extern const char *nut;
+extern const char *Berlin;
+extern const char *house;
+extern const char *Spaceship;
+extern const char *Alien;
+extern const char *RudiDown;
+extern const char *RudiUp;
 
 
 extern uint8_t framebuffer[];

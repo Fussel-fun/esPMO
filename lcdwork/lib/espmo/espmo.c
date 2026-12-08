@@ -423,6 +423,11 @@ const char *Sleepframe[4] = {
 
     void animboot(void)
     {
+        time_t now = time(NULL);
+        struct tm *t = localtime(&now);
+        char buffer[26];
+
+        strftime(buffer, sizeof(buffer), "%A", t);
             for(int j = 0; j < 4; j++)
             {
                 clean();
@@ -430,6 +435,15 @@ const char *Sleepframe[4] = {
                 lcd_update();
                 vTaskDelay(pdMS_TO_TICKS(1100));
             }
+            /*
+            lcd_clear();
+            lcd_printf(5, 5, "I Hope Your\n");
+            lcd_printf(15, 15, "%s\n", buffer);
+            lcd_printf(0, 25, "Is Going Great!!!");
+            lcd_printf(30, 38, "<3");
+            lcd_update();
+            vTaskDelay(pdMS_TO_TICKS(20000));
+*/
     }
 
 
