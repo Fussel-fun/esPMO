@@ -73,27 +73,13 @@ Program Rudi Menu on Button 2:
 
 -Food Given
 
-Programm Rudi Flappy Bird 
-
--Draw Pipe 
-
--Draw Game Rudi Sprite 
-
--Convert and Store Sprite 
-
--Program Rudi movement Up down 
-
--Program Tube Movement Right To Left 
-
--Program Random Tube hight 
+-Fun
 
 Solder PCB After Everything Arrived:
 
 Record Making Video: 
 
 -Explain Lib
-
--writing Game Code
 
 -Solder PCBs
 
