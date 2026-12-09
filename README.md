@@ -67,17 +67,9 @@ TODO:
 
 Program Rudi Menu on Button 2:
 
--Hunger
-
-Wenn Hunger Voll Darf Nicht Gespielt Werden 
-
-Wenn Gespielt Wird Dann Hunger Und Fun Steigt um 3
-
-wenn Food Given Hunger Geht down 6
-
 -Fun
 
-Wenn Hunger unter 10 und Fun Voll dann Freundschaft Steigt 
+Wenn Hunger unter 30 und Fun über 80 dann Freundschaft Steigt 
 
 -Freundschaft 
 
