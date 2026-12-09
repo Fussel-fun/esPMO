@@ -32,63 +32,97 @@ void feedrudi(void)
     int friendslvl = 0;
     init_nvs();
     givenFood = load_int_nvs("FeedRudi", givenFood);
+    hunger = load_int_nvs("RudiHunger", hunger);
+    fun = load_int_nvs("RudiFun", fun);
+
     while(true)
     {
         lcd_clear();
-
+        // Get Random Nut Spawn 
         Spawn = rand() % (nutrandSpawnmax - nutrandSpawnmin + 1) + nutrandSpawnmin;
         lcd_printf_art(nutposX, nutposY, "%s", nut);
         lcd_printf_art(nutposX, nutposY, "%s", nut);
         
-        if(nutposY + nutsizeH >= LCD_H - 27)
-            {
-            clean();
-            givenFood++;
-            nutposX = Spawn;
-            nutposY = 0;
-            save_int_nvs("FeedRudi", givenFood);
-            clean();
-            pressed = 0;
-            }
-
+        // Print To Screen
+        lcd_printf_art(nutposX, nutposY, "%s", nut);
+        lcd_printf_art(0, 15, "%s", rudi);  
+        lcd_update();
+        // If BT 1 Is Pressed Define Spwan Position and Set Pressed To True (1) 
         if(ReadButton1(BUTTON1) == 1)
         {
             clean();
             nutposX = Spawn;
             nutposY = 0;
             pressed = 1;
-        }
-
-        if(ReadButton1(BUTTON2) == 1)
-        {
+        // Else if BT 2 Is Pressed View Stats  
+        } else if(ReadButton1(BUTTON2) == 1) {
         vTaskDelay(pdMS_TO_TICKS(20)); // 20 ms Entprellzeit (Debounce)
         clean();
-        while(ReadButton1(BUTTON1) == 0)
-        {
+        int exit = 0;
+        // While Exit == Flase (0)
+        while(exit == 0){
         vTaskDelay(pdMS_TO_TICKS(20));
         lcd_clear();
+        // Print Stats 
         lcd_printf(0, pos, "Hunger:Friend:\n%i/100 %i", hunger, friendslvl);
         lcd_printf(0, pos + moveDown, "Fun:\n%i/100", fun);
         lcd_printf(0, pos + moveDown *1.5, "\nBTN 1 to Play");
         lcd_update();
+            // If Button 1 is Pressed and Hunger is over 60 
+            if(ReadButton1(BUTTON1) == 1 && hunger > 60)
+            {
+                lcd_clear();
+                // Tell User That Rudi Is Hungry 
+                lcd_printf(5, pos + moveDown, "Rudi Has\n   Hunger!");
+                lcd_update();
+                // For 3 Seconds 
+                sleep(3);
+            }
+            // Else If BT 1 is Pressed and unger is under 60
+            else if(ReadButton1(BUTTON1) == 1 && hunger < 60)
+            {
+            // Change Stats 
+            hunger += 3;
+            fun += 10;
+            save_int_nvs("RundiHunger", hunger);
+            save_int_nvs("RudiFun", fun);
+            // Start Flappy Rudi
+            flappy_rudi();
+            lcd_update();
+            // Else If B2 Is Pressed Set Exit To true 
+            }else if(ReadButton1(BUTTON2) == 1){
+            exit = 1;
+        }        
         }
-        lcd_update();
-       flappy_rudi();            
+
+        }
+    // If Pressed Move Down 
+    if(pressed == 1){
+    nutposY += throwspeed;
+    }
+    // if Nut Hit Rudi Reset Nut 
+    if(nutposY + nutsizeH >= LCD_H - 27)
+    {
         clean();
-        // vertrauens stuffen coming soon
-            return;
-        }
-               // Get Random Spawn 
-        if(pressed == 1)
-        {
-        nutposY += throwspeed;
-        }
+        // Add Nut To Food 
+        givenFood++;
+        // Subtract Hunger 
+        hunger -= 6;
+        // Get Spawn 
+        nutposX = Spawn;
+        nutposY = 0;
+        // Save Files 
+        save_int_nvs("FeedRudi", givenFood);
+        save_int_nvs("RundiHunger", hunger);
+        clean();
+        // Reset pressed State
+        pressed = 0;
+    }
 
-
-        lcd_printf_art(0, 15, "%s", rudi);  
-        lcd_printf_art(nutposX, nutposY, "%s", nut);
+        // Update Lcd And Set Game Pase 
         lcd_update();
         vTaskDelay(pdMS_TO_TICKS(rudipase));
+        // If BT 1 and BT 2 Pressed Exit to Menu
         if(returnTomenu() == 1)
             {
             clean();

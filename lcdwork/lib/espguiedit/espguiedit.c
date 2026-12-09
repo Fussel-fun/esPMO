@@ -154,7 +154,6 @@ void playsnowdoge(void)
     int randSpawnmax = 71;
     int randSpawnmin = 0;
     int Spawn = 0;
-    int spawnCount = 0;
     int SpawnMax = 2;
 
 
