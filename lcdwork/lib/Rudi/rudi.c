@@ -112,7 +112,7 @@ lcd_clear();
                 }
             save_int_nvs("RudiFun", fun);
 
-            if(hunger <= 30 && fun >= 80)
+            if(hunger <= 20 && fun >= 90)
             {
             friendslvl++;
             save_int_nvs("RudiFriend", friendslvl);
@@ -206,7 +206,7 @@ for(int i = 0; i <= maxhouse -1 ; i++)
 while (live == 1)
 {
 lcd_clear();
-lcd_printf_art(0, 0, "%s", frame);
+
     BG_cloud();
     if(housecount >= speedupif)
     {
@@ -233,6 +233,7 @@ lcd_printf_art(0, 0, "%s", frame);
             live = 0;
             lcd_clear();
             lcd_printf(15, 15, "GAME OVER");
+            lcd_printf_art(0, 0, "%s", frame);
             lcd_update();
             sleep(3);
             feedrudi();
@@ -248,12 +249,13 @@ lcd_printf_art(0, 0, "%s", frame);
             live = 0;
             lcd_clear();
             lcd_printf(15, 15, "GAME OVER");
+            lcd_printf_art(0, 0, "%s", frame);
             lcd_update();
             sleep(3);
             feedrudi();
         }
     }
-
+    lcd_printf_art(0, 0, "%s", frame);
     lcd_update();
     vTaskDelay(pdMS_TO_TICKS(gamepase));
         if(returnTomenu() == 1)

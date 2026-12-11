@@ -9,16 +9,20 @@
 
 void app_main(void) {
     reset_idle_timer();
+    // Initiate Stoarge (Function Of espstorelib)
     init_nvs();
+    // Initiate Display (Function Of lcd5110)
     lcd_init();
     clean();
+    // Boot Anim (Function Of espmo)
     animboot();
     while(true)
     {
-    // Slee
+    // Sleep Anim (Funtion Of espmo)
     animsleep();
-    // Menu
+    // Menu (Function Of espguiedit.c)
     MainMenu();
+    // Updates Lcd Cache
     lcd_update();
     }
 

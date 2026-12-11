@@ -224,8 +224,6 @@ lcd_clear();
             save_int_nvs("highscore", Hscore);
         }
             //GRAPHIC
-        // Print Frame 
-        lcd_printf_art(0,0, "%s", frame);
         lcd_printf(3 , 40, "SCORE: %i", score);
         lcd_printf(LCD_W - 20, 40, "%i", Hscore);
         // print Player
@@ -238,8 +236,8 @@ lcd_clear();
         {
             lcd_printf_art(enemposX[i], enemposY, "%s", flake);
         }
-
-
+        // Print Frame 
+        lcd_printf_art(0,0, "%s", frame);
         // Get Random Spawn 
         if(enemposY + enemsizeH >= LCD_H - 8 )
         {
@@ -443,7 +441,6 @@ void spaceattack(void)
         }
 
         // Alles zeichnen
-        lcd_printf_art(0, 0, "%s", frame);
         if (bullY  <= LCD_W + bullW) {
             lcd_printf_art(bullY, bullX, "%s", bullet);
         }
@@ -464,6 +461,7 @@ void spaceattack(void)
             lcd_printf(15, 20, "GAME OVER");
             lcd_printf(22, 30, "BEST:%i", hscorespace);
             lcd_printf_art(12, 30, "%s", heart);
+            lcd_printf_art(0, 0, "%s", frame);
             lcd_update();
             vTaskDelay(pdMS_TO_TICKS(30));
 
@@ -491,6 +489,7 @@ void spaceattack(void)
                 lcd_printf(15, 20, "GAME OVER");
                 lcd_printf(22, 30, "BEST:%i", hscorespace);
                 lcd_printf_art(12, 30, "%s", heart);
+                lcd_printf_art(0, 0, "%s", frame);
                 lcd_update();
                 vTaskDelay(pdMS_TO_TICKS(3000));
                 score = 0;
@@ -506,6 +505,7 @@ void spaceattack(void)
             }
         }
         
+        lcd_printf_art(0, 0, "%s", frame);
         lcd_update();
         vTaskDelay(pdMS_TO_TICKS(pase));
         if(returnTomenu() == 1)
