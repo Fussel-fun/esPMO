@@ -227,20 +227,20 @@ lcd_clear();
         // Print Frame 
         lcd_printf_art(0,0, "%s", frame);
         lcd_printf(3 , 40, "SCORE: %i", score);
-        lcd_printf_art(x, y, "%s", heart);
         lcd_printf(LCD_W - 20, 40, "%i", Hscore);
-
-
+        // print Player
+        lcd_printf_art(x, y, "%s", heart);
+        // print BG
+        BG_cloud();
         //Print Falling Flake (ENEMY)
-        
-        // Get Random Spawn 
         enemposY += fallspeed;
         for(int i = 0; i < SpawnMax; i++)
         {
             lcd_printf_art(enemposX[i], enemposY, "%s", flake);
         }
-        
 
+
+        // Get Random Spawn 
         if(enemposY + enemsizeH >= LCD_H - 8 )
         {
             for(int spawnCount = 0; spawnCount < SpawnMax; spawnCount++)
@@ -337,20 +337,20 @@ void spaceattack(void)
 {
     int Px = 15;         // Vertikale Position (Oben/Unten: 0..48)
     int Py = 4;          // Horizontale Position (Links/Rechts: 0..84)
-    int PlayerH = 16;
-    int PlayerW = 16;
+    int PlayerH = 7;
+    int PlayerW = 7;
 
     int score = 0;
    int hscorespace = 0;
 
 
-    int enemY[3] = {0};   // Horizontal Pos 3 Gegner 
-    int enemX[3] = {0};  // Vertikale Positionen der 3 Gegner
-    int EnemH = 16;
-    int EnemW = 16;
-    int SpawnMax = 3;
-    int enemSpeed = 2;
-    int Respawnpase = 120;
+    int enemY[5] = {0};   // Horizontal Pos 3 Gegner 
+    int enemX[5] = {0};  // Vertikale Positionen der 3 Gegner
+    int EnemH = 7;
+    int EnemW = 7;
+    int SpawnMax = 5;
+    float enemSpeed = 2.5;
+    int Respawnpase = 80;
     int pase = 120;
 
     int bullX = 0;

@@ -38,12 +38,15 @@ init_nvs();
 givenFood = load_int_nvs("FeedRudi", givenFood);
 hunger = load_int_nvs("RudiHunger", hunger);
 fun = load_int_nvs("RudiFun", fun);
+friendslvl = load_int_nvs("RudiFriend", friendslvl);
+
 
 // Clear Screen 
 lcd_clear();
     // Enter Game Loop 
     while(true)
     {
+
         lcd_clear();
         // Get Random Nut Spawn 
         Spawn = rand() % (nutrandSpawnmax - nutrandSpawnmin + 1) + nutrandSpawnmin;
@@ -69,7 +72,7 @@ lcd_clear();
             lcd_clear();
                 // While Exit == Flase (0)
                 while(exit == 0){
-
+                    
         
                 // Print Stats 
                 lcd_printf(0, pos, "Hunger:Friend:\n%i/100 %i", hunger, friendslvl);
@@ -77,7 +80,7 @@ lcd_clear();
                 lcd_printf(0, pos + moveDown *1.5, "\nBTN 1 to Play");
                 lcd_update();
                     // If Button 1 is Pressed and Hunger is over 60 
-                    if(ReadButton1(BUTTON1) == 1 && hunger > 60)
+                    if(ReadButton1(BUTTON1) == 1 && hunger >= 90)
                     {
                     vTaskDelay(pdMS_TO_TICKS(20)); // 20 ms Entprellzeit (Debounce)
                     lcd_clear();
@@ -94,7 +97,7 @@ lcd_clear();
             vTaskDelay(pdMS_TO_TICKS(20)); // 20 ms Entprellzeit (Debounce)
             // Change Stats 
             // Add Hunger And Save To File 
-            hunger += 5;
+            hunger += 3;
                 if(hunger >= 101)
                 {
                     hunger = 100;
@@ -102,12 +105,18 @@ lcd_clear();
             save_int_nvs("RudiHunger", hunger);
             
             // Add Fun And Save To File 
-            fun += 10;
+            fun += 15;
                 if(fun >= 101)
                 {
                     fun = 100;
                 }
             save_int_nvs("RudiFun", fun);
+
+            if(hunger <= 30 && fun >= 80)
+            {
+            friendslvl++;
+            save_int_nvs("RudiFriend", friendslvl);
+            }
 
             // Start Flappy Rudi
             vTaskDelay(pdMS_TO_TICKS(20)); // 20 ms Entprellzeit (Debounce)
@@ -133,14 +142,14 @@ lcd_clear();
             // Add Nut To Food 
             givenFood++;
             // Subtract Hunger And Safe To File 
-            hunger -= 6;
+            hunger -= 10;
             if(hunger <= 0)
             {
                 hunger = 0;
             }
             save_int_nvs("RudiHunger", hunger);
             // Substract Fun And Save To File 
-            fun -= 12;
+            fun -= 5;
             if(fun <= 0)
             {
                 fun = 0;
@@ -198,9 +207,11 @@ while (live == 1)
 {
 lcd_clear();
 lcd_printf_art(0, 0, "%s", frame);
-    if(housecount == speedupif)
+    BG_cloud();
+    if(housecount >= speedupif)
     {
         gamepase -= speedmult;
+        housecount = 0;
     }
         // Move Tube 
         for(int i = 0; i <= maxhouse -1; i++)

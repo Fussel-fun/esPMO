@@ -18,7 +18,7 @@ extern const char *Spaceship;
 extern const char *Alien;
 extern const char *RudiDown;
 extern const char *RudiUp;
-
+extern const char *clouds;
 
 extern uint8_t framebuffer[];
 
@@ -27,5 +27,9 @@ extern uint8_t framebuffer[];
     void lcd_printf(int x, int y, const char *fmt, ...);
 
     void lcd_printf_art(int start_x, int start_y, const char *fmt, ...);
+
+    void lcd_printf_art_no_Trans(int start_x, int start_y, const char *fmt, ...);
+
+    void BG_cloud(void);
 
 #endif

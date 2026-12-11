@@ -8,6 +8,15 @@
 #include "espguiedit.h"
 
 
+// Moving Clouds BG 
+int CloudW = 32;
+int CloudAmount = 3;
+int CloudDirSpeed = 1;
+int CloudPosX[3] = {240, 80, 160}; 
+int CloudPosXReset[3] = {240, 80, 160}; 
+int CloudPosY[3] = {0, 3, 5};
+
+
     const char *bullet =
         "......\n"
         "######\n"
@@ -357,40 +366,24 @@ const char *house =
 "################";
 
 const char *Spaceship =
-"###.............\n"
-"#####...........\n"
-".######.........\n"
-".########.......\n"
-"..###.#####.....\n"
-"..####.######...\n"
-"...###...######.\n"
-"...####...######\n"
-"...####...######\n"
-"...###...######.\n"
-"..####.######...\n"
-"..###.#####.....\n"
-".########.......\n"
-".######.........\n"
-"#####...........\n"
-"###.............";
+".######.\n"
+".####...\n"
+".######.\n"
+"##...###\n"
+"##...###\n"
+".######.\n"
+".####...\n"
+".######.";
 
 const char *Alien =
-"......####......\n"
-"......####......\n"
-".....######.....\n"
-".....##..##.....\n"
-".....##..##.....\n"
-".....##..##.....\n"
-"...##########...\n"
-"...##########...\n"
-".##############.\n"
-".##############.\n"
-"################\n"
-"##....#....#..##\n"
-"##....#....#..##\n"
-".##############.\n"
-"...##########...\n"
-"...##########...";
+"..##.#.#\n"
+".#######\n"
+"#######.\n"
+".######.\n"
+".######.\n"
+"########\n"
+"########\n"
+".##..##.";
 
 const char *RudiUp =
 "..............##\n"
@@ -427,6 +420,30 @@ const char *RudiDown =
 "......####......\n"
 "................\n"
 "................";
+
+const char *clouds = 
+".......###.........###.......\n"
+".......###.........###.......\n"
+".....##...#...#...#...##.....\n"
+".....##...#...#...#...##.....\n"
+"..###......###.###......###..\n"
+"..###......###...###....###..\n"
+".#.........................#.\n"
+".#.........................#.\n"
+"#...........................#\n"
+"#...........................#\n"
+".#.........................#.\n"
+".#.........................#.\n"
+"#...........................#\n"
+"#...........................#\n"
+".#..##.................##..#.\n"
+".#..##.................##..#.\n"
+"..##..#.###.......###.#..##..\n"
+"..##..#.###.......###.#..##..\n"
+"....#...#.#.##.#.#...#.......\n"
+"....#...#.#.##.#.#...#.......\n"
+".........#.#..#.#............\n"
+".........#.#..#.#............";
 
 void lcd_draw_pixel(int x, int y, int color) {
     if (x < 0 || x >= LCD_W || y < 0 || y >= LCD_H) return;
@@ -501,7 +518,37 @@ void lcd_printf_art(int start_x, int start_y, const char *fmt, ...) {
         } else {
             if (c == '#' || c == '1') {
                 lcd_draw_pixel(x, y, 1);
-            } else if (c == '.' || c == '0') {
+            }
+            x++;
+        }
+    }
+
+    free(buf);
+}
+
+// Printf-Funktion für Pixel-Art
+void lcd_printf_art_no_Trans(int start_x, int start_y, const char *fmt, ...) {
+    const size_t buf_size = 10000;
+    char *buf = (char *)malloc(10000);
+    if (!buf) return;
+
+    va_list args;
+    va_start(args, fmt);
+    vsnprintf(buf, buf_size, fmt, args);
+    va_end(args);
+
+    int x = start_x;
+    int y = start_y;
+
+    for (int i = 0; *(buf + i) != '\0'; i++) {
+        char c = *(buf + i );
+        if (c == '\n') {
+            x = start_x;
+            y++;
+        } else {
+            if (c == '#' || c == '1') {
+                lcd_draw_pixel(x, y, 1);
+            }else if (c == '.' || c == '0') {
                 lcd_draw_pixel(x, y, 0);
             }
             x++;
@@ -509,4 +556,18 @@ void lcd_printf_art(int start_x, int start_y, const char *fmt, ...) {
     }
 
     free(buf);
+}
+void BG_cloud(void)
+{
+    for(int CountCloud = 0; CountCloud < CloudAmount; CountCloud++)
+    {
+        CloudPosX[CountCloud] -= CloudDirSpeed;
+        
+        if(CloudPosX[CountCloud] <= 0 - CloudW)
+        {
+            CloudPosX[CountCloud] = CloudPosXReset[CountCloud]; 
+        }
+        lcd_printf_art_no_Trans(CloudPosX[CountCloud], CloudPosY[CountCloud], "%s", clouds);
+    }
+
 }
