@@ -65,23 +65,21 @@ HAVE FUN !!
 
 TODO:
 
-Program Rudi Menu on Button 2:
+feinschliff:
 
--Fun
+dead Animation für spiele 
 
-Wenn Hunger unter 30 und Fun über 80 dann Freundschaft Steigt 
-
--Freundschaft 
-
-Wenn Freundschaft für 3 min Steigt Dann Freunschafts Level steigt um 1 
-
-
+reduce magic numbers 
 
 Program Random Boot Messages:
 
 Personalized Für Jede Person (Fee, Dome, Opa, Mum Dad)
 
 Funny
+
+Scores 
+
+Funfacts über das system
 
 
 Solder PCB After Everything Arrived:
@@ -94,7 +92,7 @@ resistor Da
 
 PCB
 
-LCD
+LCD da
 
 Record Making Video: 
 
@@ -104,7 +102,6 @@ Record Making Video:
 
 -Flash Chips 
 
--Make New QR Code Last Menu point
 
 
 
