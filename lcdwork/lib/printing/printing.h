@@ -19,6 +19,7 @@ extern const char *Alien;
 extern const char *RudiDown;
 extern const char *RudiUp;
 extern const char *clouds;
+extern const char *BGSpace;
 
 extern uint8_t framebuffer[];
 

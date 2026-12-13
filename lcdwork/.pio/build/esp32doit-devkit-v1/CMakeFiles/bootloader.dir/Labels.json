@@ -2,34 +2,34 @@
 	"sources" : 
 	[
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/CMakeFiles/bootloader"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/CMakeFiles/bootloader"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/CMakeFiles/bootloader.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/CMakeFiles/bootloader.rule"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/CMakeFiles/bootloader-complete.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/CMakeFiles/bootloader-complete.rule"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule"
 		},
 		{
-			"file" : "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
+			"file" : "/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule"
 		}
 	],
 	"target" : 

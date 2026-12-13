@@ -3,4 +3,4 @@
 -fno-builtin-memcpy
 -fno-builtin-memset
 -fno-builtin-bzero
-"-specs=/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/specs/picolibc.specs"
+"-specs=/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/specs/picolibc.specs"

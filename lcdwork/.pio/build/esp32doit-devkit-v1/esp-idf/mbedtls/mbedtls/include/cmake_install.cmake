@@ -1,4 +1,4 @@
-# Install script for directory: /Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include
+# Install script for directory: /home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -34,36 +34,36 @@ endif()
 
 # Set path to fallback-tool for dependency-resolution.
 if(NOT DEFINED CMAKE_OBJDUMP)
-  set(CMAKE_OBJDUMP "/Users/justinoffice/.platformio/packages/toolchain-xtensa-esp-elf/bin/xtensa-esp32-elf-objdump")
+  set(CMAKE_OBJDUMP "/home/viv/.platformio/packages/toolchain-xtensa-esp-elf/bin/xtensa-esp32-elf-objdump")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include/mbedtls" TYPE FILE PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ FILES
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/build_info.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/debug.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/error.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/mbedtls_config.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/net_sockets.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/oid.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/pkcs7.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl_cache.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl_ciphersuites.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl_cookie.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl_ticket.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/timing.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/version.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/x509.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/x509_crl.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/x509_crt.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/x509_csr.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/build_info.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/debug.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/error.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/mbedtls_config.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/net_sockets.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/oid.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/pkcs7.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl_cache.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl_ciphersuites.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl_cookie.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/ssl_ticket.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/timing.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/version.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/x509.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/x509_crl.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/x509_crt.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/x509_csr.h"
     )
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/include/mbedtls/private" TYPE FILE PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ FILES
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/private/config_adjust_ssl.h"
-    "/Users/justinoffice/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/private/config_adjust_x509.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/private/config_adjust_ssl.h"
+    "/home/viv/.platformio/packages/framework-espidf/components/mbedtls/mbedtls/include/mbedtls/private/config_adjust_x509.h"
     )
 endif()
 

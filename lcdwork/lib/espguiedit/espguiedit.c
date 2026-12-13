@@ -366,6 +366,7 @@ void spaceattack(void)
     int randSpawnminY = 80;
     int randSpawnmaxY = LCD_W + EnemH;
  
+    int BgMove = 0;
     const char *bullet =
         "......\n"
         "######\n"
@@ -383,6 +384,14 @@ void spaceattack(void)
     while (true)
     {
         clean();
+        lcd_printf_art(BgMove,0, "%s", BGSpace);
+        // Move Background 
+        BgMove -= 3;
+        if(BgMove <= -90)
+        {
+            BgMove = 0;
+        }
+
         lcd_printf_art(0, 0, "%s", frame);
         int B1state = ReadButton1(BUTTON1);
         int B2state = ReadButton1(BUTTON2);
