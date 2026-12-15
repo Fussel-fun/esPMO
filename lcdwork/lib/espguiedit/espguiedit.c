@@ -10,7 +10,6 @@
 #include "lcd5110lib.h"
 #include "printing.h"
 #include "espguiedit.h"
-#include "espio.h"
 #include "espmo.h"
 #include "rudi.h"
 
@@ -473,7 +472,7 @@ void spaceattack(void)
             lcd_clear();
             lcd_printf(15, 20, "GAME OVER");
             lcd_printf(22, 30, "BEST:%i", hscorespace);
-            lcd_printf_art(12, 30, "%s", heart);
+            lcd_printf_art(11, 30, "%s", Spaceship);
             lcd_printf_art(0, 0, "%s", frame);
             lcd_update();
             vTaskDelay(pdMS_TO_TICKS(30));
@@ -501,7 +500,7 @@ void spaceattack(void)
                 lcd_clear();
                 lcd_printf(15, 20, "GAME OVER");
                 lcd_printf(22, 30, "BEST:%i", hscorespace);
-                lcd_printf_art(12, 30, "%s", heart);
+                lcd_printf_art(11, 30, "%s", Spaceship);
                 lcd_printf_art(0, 0, "%s", frame);
                 lcd_update();
                 vTaskDelay(pdMS_TO_TICKS(3000));

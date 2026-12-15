@@ -2,7 +2,6 @@
 #include "espstorelib.h"
 #include "printing.h"
 #include "lcd5110lib.h"
-#include"espio.h"
 #include <string.h>
 #include <time.h>
 #include "freertos/FreeRTOS.h"
@@ -67,8 +66,8 @@ lcd_clear();
                 pressed = 1;
         // Else if BT 2 Is Pressed View Stats  
         } else if(ReadButton1(BUTTON2) == 1) {
-            vTaskDelay(pdMS_TO_TICKS(50)); // 20 ms Entprellzeit (Debounce)
             int exit = 0;
+            vTaskDelay(pdMS_TO_TICKS(100)); // 20 ms Entprellzeit (Debounce)
             lcd_clear();
                 // While Exit == Flase (0)
                 while(exit == 0){
@@ -125,7 +124,7 @@ lcd_clear();
 
             // Else If B2 Is Pressed Set Exit To true 
             }else if(ReadButton1(BUTTON2) == 1){
-                vTaskDelay(pdMS_TO_TICKS(20)); // 20 ms Entprellzeit (Debounce)
+                vTaskDelay(pdMS_TO_TICKS(20)); // 50 ms Entprellzeit (Debounce)
                 lcd_clear();
                 exit = 1;
             }        
