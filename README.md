@@ -71,15 +71,6 @@ dead Animation für spiele
 
 reduce magic numbers 
 
-Program Random Boot Messages:
-
-Personalized Für Jede Person (Fee, Dome, Opa, Mum Dad)
-
-Funny
-
-Scores 
-
-Funfacts über das system
 
 
 Solder PCB After Everything Arrived:
