@@ -1,9 +1,9 @@
-set(CMAKE_HOST_SYSTEM "Linux-7.3.6-300.fc45.x86_64")
-set(CMAKE_HOST_SYSTEM_NAME "Linux")
-set(CMAKE_HOST_SYSTEM_VERSION "7.3.6-300.fc45.x86_64")
+set(CMAKE_HOST_SYSTEM "Darwin-20.6.0")
+set(CMAKE_HOST_SYSTEM_NAME "Darwin")
+set(CMAKE_HOST_SYSTEM_VERSION "20.6.0")
 set(CMAKE_HOST_SYSTEM_PROCESSOR "x86_64")
 
-include("/home/viv/Dokumente/PlatformIO/Projects/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/toolchain/toolchain-esp32.cmake")
+include("/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1/bootloader/toolchain/toolchain-esp32.cmake")
 
 set(CMAKE_SYSTEM "Generic")
 set(CMAKE_SYSTEM_NAME "Generic")

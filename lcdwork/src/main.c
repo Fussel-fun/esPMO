@@ -5,7 +5,8 @@
 #include "espmo.h"
 #include "espstorelib.h"
 #include "espguiedit.h"
-
+#include "xmas.h"
+#include "printing.h"
 
 void app_main(void) {
     reset_idle_timer();
@@ -16,6 +17,14 @@ void app_main(void) {
     clean();
     // Boot Anim (Function Of espmo)
     animboot();
+    lcd_clear();
+    lcd_printf(20,20, "HELOOW!!");
+    lcd_update();
+    sleep(2);
+    lcd_clear();
+    print_Fee();
+    lcd_update();
+    sleep(2);
     while(true)
     {
     // Sleep Anim (Funtion Of espmo)
