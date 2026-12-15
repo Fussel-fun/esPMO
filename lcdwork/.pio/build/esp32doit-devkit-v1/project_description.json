@@ -1,7 +1,7 @@
 {
     "version":            "1.3",
     "project_name":       "lcdwork",
-    "project_version":    "316822b-dirty",
+    "project_version":    "73fb455-dirty",
     "project_path":       "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork",
     "idf_path":           "/Users/justinoffice/.platformio/packages/framework-espidf",
     "build_dir":          "/Users/justinoffice/Documents/PlatformIO/Projects/esPMO/lcdwork/.pio/build/esp32doit-devkit-v1",

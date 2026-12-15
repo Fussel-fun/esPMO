@@ -3,7 +3,7 @@ import PIL.Image
 
 #ASCII Chars Used In Convert 
 
-ASCII_CHARS = ["#", "."]
+ASCII_CHARS = [".", "#"]
 
 
 # Resize Image 

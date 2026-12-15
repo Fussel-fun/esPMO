@@ -126,4 +126,3 @@ void clean(void)
     lcd_clear();
     lcd_update();
 }
-

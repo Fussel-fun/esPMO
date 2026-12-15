@@ -284,4 +284,3 @@ if (ReadButton1(BUTTON1) == 1)
 posY ++;
 return posY;
 }
-

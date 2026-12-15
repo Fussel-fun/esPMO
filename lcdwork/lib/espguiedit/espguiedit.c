@@ -62,6 +62,7 @@ void MainMenu()
         vTaskDelay(pdMS_TO_TICKS(200)); // Kurzes Entprellen    
          reset_idle_timer();
         clean();
+        courserpos = 0;
         playsnowdoge();
         reset_idle_timer();
     }else if(ReadButton1(BUTTON2)== 1 && courserpos == 1)
@@ -69,6 +70,7 @@ void MainMenu()
         vTaskDelay(pdMS_TO_TICKS(200)); // Kurzes Entprellen   
         reset_idle_timer(); 
         clean();
+        courserpos = 0;
         spaceattack();
         lcd_update();
         sleep(3);
@@ -83,12 +85,14 @@ void MainMenu()
         reset_idle_timer();
          vTaskDelay(pdMS_TO_TICKS(200)); // Kurzes Entprellen
         clean();
+        courserpos = 0;
         feedrudi();
         reset_idle_timer();
     }else if(ReadButton1(BUTTON2) == 1 && courserpos == 3)
     {
         reset_idle_timer();
         clean();
+        courserpos = 0;
         lcd_printf_art(0, 0, "%s", qr_esplay);
         lcd_update();
         sleep(5);
