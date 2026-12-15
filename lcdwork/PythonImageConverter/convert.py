@@ -8,7 +8,11 @@ ASCII_CHARS = ["#", "."]
 
 # Resize Image 
 
+<<<<<<< Updated upstream
 def resize_image(image, new_width = 168):
+=======
+def resize_image(image, new_width = 84):
+>>>>>>> Stashed changes
     # Get Image Size 
     width, height = image.size
     # Calc Ratio of Height To Width
@@ -34,7 +38,11 @@ def ascii_pixel(image):
     chars =  "".join([ASCII_CHARS[pixel//128]for pixel in pixels])
     return chars
 
+<<<<<<< Updated upstream
 def main(new_width = 168):
+=======
+def main(new_width = 84):
+>>>>>>> Stashed changes
     
     #Try Open Image 
     path = input("Enter a valid pathname to image: \n")
