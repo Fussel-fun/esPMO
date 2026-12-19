@@ -30,7 +30,7 @@ void app_main(void) {
     lcd_update();
     sleep(2);
     // Check For Fist Boot 
-    if(firstboot == 0)
+    if(firstboot <= 1)
     {
     lcd_clear();
     lcd_printf(15, 15, " I Hope\nThat you\n  Enjoy");
@@ -43,15 +43,14 @@ void app_main(void) {
     firstboot = 1;
     save_int_nvs("firstboot", firstboot);
     }
-
+/*
     // Reset First boot
-    /*
     if(firstboot == 1)
     {
         firstboot = 0;
         save_int_nvs("firstboot", firstboot);
     }
-    */
+        */
     // Starting Mainloop
     while(true)
     {

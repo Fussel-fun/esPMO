@@ -112,7 +112,7 @@ void lcd_init(void) {
 
     // PCD8544 Initialisierung
     lcd_cmd(0x21); // Erweiterter Befehlssatz
-    lcd_cmd(0xB8); // Kontrast (bei Bedarf 0xB0 bis 0xCF testen)
+    lcd_cmd(0xB0); // Kontrast (bei Bedarf 0xB0 bis 0xCF testen)
     lcd_cmd(0x04); // Temperaturkoeffizient
     lcd_cmd(0x14); // Bias 1:48
     lcd_cmd(0x20); // Standard-Befehlssatz
