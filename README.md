@@ -60,39 +60,3 @@ Passen an und ändere was du willst oder ändere nichts Für die Demo Version un
 Schritt 4: 
 HAVE FUN !! 
 (Oder Erweitere Das Projekt mit dem Offenen GPIOs)
-
-** THIS PART IS FOR ME ONLY IF YOU READ THIS STOP!! ITS A PRIVATE REPO ANYWAY SO WHY AND HOW ARE YOU READING THIS ANYHOW?! HUH **
-
-TODO:
-
-feinschliff:
-
-dead Animation für spiele 
-
-reduce magic numbers 
-
-
-
-Solder PCB After Everything Arrived:
-
-ESPs Da 
-
-Button Da
-
-resistor Da
-
-PCB
-
-LCD da
-
-Record Making Video: 
-
--Explain Lib
-
--Solder PCBs
-
--Flash Chips 
-
-
-
-
